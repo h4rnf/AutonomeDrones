@@ -25,6 +25,9 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.MINER_DRONE.get());
                         output.accept(ModItems.BUILDER_DRONE.get());
                         output.accept(ModItems.REPAIR_DRONE.get());
+                        output.accept(ModBlockItems.CHARGING_STATION.get());
+                        output.accept(ModBlockItems.DRONE_DOCK.get());
+                        output.accept(ModBlockItems.RESOURCE_CONTAINER.get());
                     }).build());
 
     private ModCreativeTabs() {}
