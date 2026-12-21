@@ -2,6 +2,7 @@ package com.h4rnf.autonomedrones.registry;
 
 import com.h4rnf.autonomedrones.AutonomousDrones;
 import com.h4rnf.autonomedrones.block.DroneServiceBlock;
+import com.h4rnf.autonomedrones.block.DroneStorageBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -23,9 +24,8 @@ public final class ModBlocks {
                     .strength(3.5F, 6.0F).requiresCorrectToolForDrops(),
                     DroneServiceBlock.Mode.DOCK));
     public static final RegistryObject<Block> RESOURCE_CONTAINER = BLOCKS.register("resource_container",
-            () -> new DroneServiceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
-                    .strength(2.5F, 6.0F),
-                    DroneServiceBlock.Mode.STORAGE));
+            () -> new DroneStorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
+                    .strength(2.5F, 6.0F)));
 
     private ModBlocks() {}
     public static void register(IEventBus bus) { BLOCKS.register(bus); }
