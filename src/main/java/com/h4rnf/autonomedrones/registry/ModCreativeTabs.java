@@ -19,6 +19,7 @@ public final class ModCreativeTabs {
                     .icon(() -> new ItemStack(ModItems.DRONE_CONTROLLER.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.DRONE_CONTROLLER.get());
+                        output.accept(ModItems.DRONE_BATTERY.get());
                         output.accept(ModItems.SCOUT_DRONE.get());
                         output.accept(ModItems.DEFENDER_DRONE.get());
                         output.accept(ModItems.TRANSPORT_DRONE.get());
