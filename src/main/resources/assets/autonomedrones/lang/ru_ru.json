@@ -17,5 +17,9 @@
   "message.autonomedrones.drone_stopped": "Дрон остановлен",
   "message.autonomedrones.drone_following": "Дрон следует за вами",
   "message.autonomedrones.drone_limit": "Рядом с вами может находиться не более 6 ваших дронов",
-  "itemGroup.autonomedrones": "Автономные дроны"
+  "itemGroup.autonomedrones": "Автономные дроны",
+  "item.autonomedrones.drone_battery": "Аккумулятор дрона",
+  "block.autonomedrones.charging_station": "Зарядная станция",
+  "block.autonomedrones.drone_dock": "Док дронов",
+  "block.autonomedrones.resource_container": "Контейнер ресурсов"
 }
