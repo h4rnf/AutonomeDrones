@@ -49,6 +49,11 @@ public final class DroneControllerMenu extends AbstractContainerMenu {
         return drone == null ? -1 : drone.getEnergy();
     }
 
+    public int getSelectedUpgradeTier() {
+        DroneEntity drone = findOwnedDrone(inventory.player.level(), inventory.player, getDroneId(selectedIndex));
+        return drone == null ? 0 : drone.getUpgradeTier();
+    }
+
     public int getSelectedMaxEnergy() {
         DroneEntity drone = findOwnedDrone(inventory.player.level(), inventory.player, getDroneId(selectedIndex));
         return drone == null ? 0 : drone.getMaxEnergy();
@@ -73,6 +78,21 @@ public final class DroneControllerMenu extends AbstractContainerMenu {
             drone.setTask(task);
             return true;
         }
+        if (buttonId >= 50 && buttonId <= 52) {
+            UUID id = getDroneId(selectedIndex);
+            DroneEntity drone = id == null ? null : findOwnedDrone(player.level(), player, id);
+            int nextTier = buttonId - 49;
+            if (drone == null || nextTier != drone.getUpgradeTier() + 1) return false;
+            net.minecraft.world.item.Item required = switch (nextTier) {
+                case 1 -> net.minecraft.world.item.Items.IRON_INGOT;
+                case 2 -> net.minecraft.world.item.Items.GOLD_INGOT;
+                case 3 -> net.minecraft.world.item.Items.DIAMOND;
+                default -> net.minecraft.world.item.Items.AIR;
+            };
+            int cost = nextTier == 1 ? 8 : nextTier == 2 ? 6 : 3;
+            if (!player.getAbilities().instabuild && !removeItems(player, required, cost)) return false;
+            return drone.applyTerminalUpgrade(nextTier);
+        }
         if (buttonId >= 30 && buttonId < 30 + DroneTask.values().length) {
             DroneTask task = DroneTask.byId(buttonId - 30);
             boolean changed = false;
@@ -86,6 +106,25 @@ public final class DroneControllerMenu extends AbstractContainerMenu {
             return changed;
         }
         return false;
+    }
+
+    private static boolean removeItems(Player player, net.minecraft.world.item.Item item, int amount) {
+        int found = 0;
+        for (ItemStack stack : player.getInventory().items) if (stack.is(item)) found += stack.getCount();
+        if (found < amount) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "Недостаточно ресурсов: нужно " + amount + " " + item.getDescription().getString()), true);
+            return false;
+        }
+        int remaining = amount;
+        for (ItemStack stack : player.getInventory().items) {
+            if (stack.is(item) && remaining > 0) {
+                int taken = Math.min(remaining, stack.getCount());
+                stack.shrink(taken);
+                remaining -= taken;
+            }
+        }
+        return true;
     }
 
     private static DroneEntity findOwnedDrone(Level level, Player player, UUID id) {
