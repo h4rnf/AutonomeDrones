@@ -1,4 +1,16 @@
 {
   "item.autonomedrones.drone_controller": "Drone Controller",
+  "item.autonomedrones.scout_drone": "Scout Drone",
+  "item.autonomedrones.defender_drone": "Defender Drone",
+  "item.autonomedrones.transport_drone": "Transport Drone",
+  "item.autonomedrones.miner_drone": "Miner Drone",
+  "item.autonomedrones.builder_drone": "Builder Drone",
+  "item.autonomedrones.repair_drone": "Repair Drone",
+  "entity.autonomedrones.drone.scout": "Scout",
+  "entity.autonomedrones.drone.defender": "Defender",
+  "entity.autonomedrones.drone.transport": "Transport",
+  "entity.autonomedrones.drone.miner": "Miner",
+  "entity.autonomedrones.drone.builder": "Builder",
+  "entity.autonomedrones.drone.repair": "Repair",
   "message.autonomedrones.controller_not_ready": "Drone control system initializing"
 }
