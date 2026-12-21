@@ -1,0 +1,4 @@
+{
+  "item.autonomedrones.drone_controller": "Drone Controller",
+  "message.autonomedrones.controller_not_ready": "Drone control system initializing"
+}
