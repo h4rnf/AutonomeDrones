@@ -33,11 +33,15 @@ public class DroneServiceBlock extends Block {
             for (DroneEntity drone : drones) {
                 if (drone.getEnergy() < drone.getMaxEnergy()) {
                     drone.chargeFromStation(mode == Mode.DOCK ? 1000 : 500);
+                    if (mode == Mode.DOCK) {
+                        drone.setHealth(drone.getMaxHealth());
+                        drone.setTask(com.h4rnf.autonomedrones.drone.DroneTask.STAY);
+                    }
                     charged++;
                 }
             }
             player.displayClientMessage(Component.literal(charged > 0
-                    ? "Зарядка дронов: " + charged
+                    ? (mode == Mode.DOCK ? "Дронов обслужено: " : "Зарядка дронов: ") + charged
                     : "Рядом нет дронов, которым нужна зарядка"), true);
         } else {
             player.displayClientMessage(Component.literal("Контейнер ресурсов: хранилище подключается к терминалу"), true);
