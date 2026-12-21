@@ -269,6 +269,20 @@ public class DroneEntity extends PathfinderMob {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if(level().isClientSide) return InteractionResult.SUCCESS;
         ItemStack held=player.getItemInHand(hand);
+        if (isOwnedBy(player) && held.is(com.h4rnf.autonomedrones.registry.ModItems.DRONE_BATTERY.get())) {
+            chargeFromStation(500);
+            if (!player.getAbilities().instabuild) held.shrink(1);
+            player.displayClientMessage(Component.literal("Заряд дрона: " + energy + "/" + maxEnergy), true);
+            level().playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.4F);
+            for (int i = 0; i < 8; i++) {
+                double ox = (random.nextDouble() - 0.5D) * 0.7D;
+                double oz = (random.nextDouble() - 0.5D) * 0.7D;
+                level().addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                        getX() + ox, getY() + 0.4D, getZ() + oz, 0.0D, 0.04D, 0.0D);
+            }
+            return InteractionResult.CONSUME;
+        }
         if(isOwnedBy(player) && (held.is(net.minecraft.world.item.Items.REDSTONE)
                 || held.is(net.minecraft.world.item.Items.GOLD_INGOT)
                 || held.is(net.minecraft.world.item.Items.DIAMOND))) {
