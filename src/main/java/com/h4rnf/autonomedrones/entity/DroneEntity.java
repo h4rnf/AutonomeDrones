@@ -237,7 +237,7 @@ public class DroneEntity extends PathfinderMob {
             ItemStack material=findBuildingMaterial(target);
             if(material.isEmpty()) { target.displayClientMessage(Component.literal("Дрону нужны доски или булыжник"),true); return; }
             BlockState placed=material.is(Blocks.COBBLESTONE.asItem()) ? Blocks.COBBLESTONE.defaultBlockState() : Blocks.OAK_PLANKS.defaultBlockState();
-            BlockEvent.EntityPlaceEvent event=new BlockEvent.EntityPlaceEvent(new BlockSnapshot(level(), pos, level().getBlockState(pos)), placed, this);
+            BlockEvent.EntityPlaceEvent event=new BlockEvent.EntityPlaceEvent(BlockSnapshot.create(level().dimension(), level(), pos, 3), placed, this);
             if(MinecraftForge.EVENT_BUS.post(event) || event.isCanceled()) continue;
             if(level().setBlock(pos,placed,3)) {
                 if(!target.getAbilities().instabuild) material.shrink(1);
