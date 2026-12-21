@@ -20,6 +20,7 @@ public class DroneEntity extends PathfinderMob {
     private UUID owner;
     private DroneRole role = DroneRole.SCOUT;
     private int followCooldown;
+    private boolean parked;
 
     public DroneEntity(EntityType<? extends DroneEntity> type, Level level) {
         super(type, level);
@@ -58,7 +59,7 @@ public class DroneEntity extends PathfinderMob {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide || owner == null) {
+        if (level().isClientSide || owner == null || parked) {
             return;
         }
 
@@ -100,9 +101,9 @@ public class DroneEntity extends PathfinderMob {
             return InteractionResult.CONSUME;
         }
 
-        setOrderedToSit(!isOrderedToSit());
+        parked = !parked;
         player.displayClientMessage(
-                Component.translatable(isOrderedToSit()
+                Component.translatable(parked
                         ? "message.autonomedrones.drone_stopped"
                         : "message.autonomedrones.drone_following"), true);
         return InteractionResult.CONSUME;
@@ -116,6 +117,7 @@ public class DroneEntity extends PathfinderMob {
             tag.putUUID("DroneOwner", owner);
         }
         tag.putString("DroneRole", role.name());
+        tag.putBoolean("DroneParked", parked);
     }
 
     @Override
@@ -123,6 +125,7 @@ public class DroneEntity extends PathfinderMob {
         super.readAdditionalSaveData(tag);
         owner = tag.hasUUID("DroneOwner") ? tag.getUUID("DroneOwner") : null;
         role = DroneRole.byName(tag.getString("DroneRole"));
+        parked = tag.getBoolean("DroneParked");
         setNoGravity(role.isFlying());
     }
 }
