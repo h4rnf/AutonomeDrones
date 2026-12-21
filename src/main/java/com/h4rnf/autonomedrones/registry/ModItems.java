@@ -14,6 +14,7 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, AutonomousDrones.MOD_ID);
 
+    public static final RegistryObject<Item> DRONE_BATTERY = ITEMS.register("drone_battery", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> DRONE_CONTROLLER =
             ITEMS.register("drone_controller",
                     () -> new DroneControllerItem(new Item.Properties().stacksTo(1)));
