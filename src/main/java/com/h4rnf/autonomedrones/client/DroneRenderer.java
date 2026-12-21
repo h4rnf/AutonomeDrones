@@ -6,8 +6,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
 public final class DroneRenderer extends MobRenderer<DroneEntity, DroneModel> {
-    private static final ResourceLocation TEXTURE =
-            new ResourceLocation("minecraft", "textures/block/iron_block.png");
 
     public DroneRenderer(EntityRendererProvider.Context context) {
         super(context, new DroneModel(context.bakeLayer(DroneModel.LAYER)), 0.25F);
@@ -15,6 +13,14 @@ public final class DroneRenderer extends MobRenderer<DroneEntity, DroneModel> {
 
     @Override
     public ResourceLocation getTextureLocation(DroneEntity entity) {
-        return TEXTURE;
+        String texture = switch (entity.getRole()) {
+            case SCOUT -> "amethyst_block";
+            case DEFENDER -> "redstone_block";
+            case TRANSPORT -> "gold_block";
+            case MINER -> "raw_iron_block";
+            case BUILDER -> "copper_block";
+            case REPAIR -> "emerald_block";
+        };
+        return new ResourceLocation("minecraft", "textures/block/" + texture + ".png");
     }
 }
