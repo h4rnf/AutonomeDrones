@@ -58,11 +58,22 @@ public final class DroneControllerMenu extends AbstractContainerMenu {
             DroneTask task = DroneTask.byId(buttonId - 10);
             UUID id = getDroneId(selectedIndex);
             if (id == null) return false;
-            Level level = player.level();
-            DroneEntity drone = findOwnedDrone(level, player, id);
+            DroneEntity drone = findOwnedDrone(player.level(), player, id);
             if (drone == null) return false;
             drone.setTask(task);
             return true;
+        }
+        if (buttonId >= 30 && buttonId < 30 + DroneTask.values().length) {
+            DroneTask task = DroneTask.byId(buttonId - 30);
+            boolean changed = false;
+            for (UUID id : droneIds) {
+                DroneEntity drone = findOwnedDrone(player.level(), player, id);
+                if (drone != null) {
+                    drone.setTask(task);
+                    changed = true;
+                }
+            }
+            return changed;
         }
         return false;
     }
