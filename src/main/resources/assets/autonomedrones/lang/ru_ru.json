@@ -1,4 +1,16 @@
 {
   "item.autonomedrones.drone_controller": "Переносной терминал дронов",
+  "item.autonomedrones.scout_drone": "Дрон-разведчик",
+  "item.autonomedrones.defender_drone": "Дрон-защитник",
+  "item.autonomedrones.transport_drone": "Дрон-транспортировщик",
+  "item.autonomedrones.miner_drone": "Дрон-шахтёр",
+  "item.autonomedrones.builder_drone": "Дрон-строитель",
+  "item.autonomedrones.repair_drone": "Дрон-ремонтник",
+  "entity.autonomedrones.drone.scout": "Разведчик",
+  "entity.autonomedrones.drone.defender": "Защитник",
+  "entity.autonomedrones.drone.transport": "Транспортировщик",
+  "entity.autonomedrones.drone.miner": "Шахтёр",
+  "entity.autonomedrones.drone.builder": "Строитель",
+  "entity.autonomedrones.drone.repair": "Ремонтник",
   "message.autonomedrones.controller_not_ready": "Система управления дронами ещё разрабатывается"
 }
