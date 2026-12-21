@@ -44,7 +44,17 @@ public final class DroneControllerMenu extends AbstractContainerMenu {
         return selectedIndex;
     }
 
-    public int getSelectedEnergy() {\n        DroneEntity drone = findOwnedDrone(inventory.player.level(), inventory.player, getDroneId(selectedIndex));\n        return drone == null ? -1 : drone.getEnergy();\n    }\n\n    public int getSelectedMaxEnergy() {\n        DroneEntity drone = findOwnedDrone(inventory.player.level(), inventory.player, getDroneId(selectedIndex));\n        return drone == null ? 0 : drone.getMaxEnergy();\n    }\n\n    public UUID getDroneId(int index) {
+    public int getSelectedEnergy() {
+        DroneEntity drone = findOwnedDrone(inventory.player.level(), inventory.player, getDroneId(selectedIndex));
+        return drone == null ? -1 : drone.getEnergy();
+    }
+
+    public int getSelectedMaxEnergy() {
+        DroneEntity drone = findOwnedDrone(inventory.player.level(), inventory.player, getDroneId(selectedIndex));
+        return drone == null ? 0 : drone.getMaxEnergy();
+    }
+
+    public UUID getDroneId(int index) {
         return index >= 0 && index < droneIds.size() ? droneIds.get(index) : null;
     }
 
