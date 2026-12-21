@@ -19,6 +19,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.UUID;
@@ -97,7 +98,7 @@ public class DroneEntity extends PathfinderMob {
             case SCOUT -> tickScout(ownerPlayer);
             case GUARD -> tickGuard(ownerPlayer);
             case MINE -> tickMine(ownerPlayer);
-            case FOLLOW, TRANSPORT, BUILD, REPAIR -> tickFollow(ownerPlayer);
+            case TRANSPORT -> tickTransport(ownerPlayer);\n            case REPAIR -> tickRepair(ownerPlayer);\n            case BUILD, FOLLOW -> tickFollow(ownerPlayer);
         }
     }
 
@@ -192,6 +193,42 @@ public class DroneEntity extends PathfinderMob {
         // should be handled by the server's protection hooks before this is expanded.
         level().destroyBlock(candidate, true, this);
         taskCooldown = 40;
+    }
+
+
+    private void tickTransport(Player target) {
+        if (role != DroneRole.TRANSPORT) {
+            tickFollow(target);
+            return;
+        }
+        var drops = level().getEntitiesOfClass(ItemEntity.class,
+                new AABB(target.blockPosition()).inflate(8.0D, 4.0D, 8.0D),
+                item -> item.isAlive() && !item.hasPickUpDelay());
+        for (ItemEntity drop : drops) {
+            if (drop.getItem().isEmpty()) continue;
+            ItemStack stack = drop.getItem();
+            ItemStack remainder = target.getInventory().add(stack.copy());
+            if (remainder.isEmpty()) {
+                drop.discard();
+            } else {
+                stack.setCount(remainder.getCount());
+            }
+        }
+        tickFollow(target);
+    }
+
+    private void tickRepair(Player target) {
+        if (role != DroneRole.REPAIR) {
+            tickFollow(target);
+            return;
+        }
+        if (target.getHealth() < target.getMaxHealth() && taskCooldown <= 0
+                && distanceToSqr(target) <= 64.0D) {
+            target.heal(1.0F);
+            taskCooldown = 60;
+        }
+        if (taskCooldown > 0) taskCooldown -= 10;
+        tickFollow(target);
     }
 
     @Override
