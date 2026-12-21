@@ -14,12 +14,12 @@ public final class DroneRenderer extends MobRenderer<DroneEntity, DroneModel> {
     @Override
     public ResourceLocation getTextureLocation(DroneEntity entity) {
         String texture = switch (entity.getRole()) {
-            case SCOUT -> "amethyst_block";
-            case DEFENDER -> "redstone_block";
-            case TRANSPORT -> "gold_block";
-            case MINER -> "raw_iron_block";
-            case BUILDER -> "copper_block";
-            case REPAIR -> "emerald_block";
+            case SCOUT -> "light_blue_concrete";
+            case DEFENDER -> "red_concrete";
+            case TRANSPORT -> "yellow_concrete";
+            case MINER -> "deepslate_tiles";
+            case BUILDER -> "orange_concrete";
+            case REPAIR -> "lime_concrete";
         };
         return new ResourceLocation("minecraft", "textures/block/" + texture + ".png");
     }
