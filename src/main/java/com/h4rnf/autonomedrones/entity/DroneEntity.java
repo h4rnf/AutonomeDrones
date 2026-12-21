@@ -111,7 +111,7 @@ public class DroneEntity extends PathfinderMob {
 
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         if (owner != null) {
             tag.putUUID("DroneOwner", owner);
@@ -121,7 +121,7 @@ public class DroneEntity extends PathfinderMob {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         owner = tag.hasUUID("DroneOwner") ? tag.getUUID("DroneOwner") : null;
         role = DroneRole.byName(tag.getString("DroneRole"));
