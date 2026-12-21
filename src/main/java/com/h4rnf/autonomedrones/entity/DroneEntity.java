@@ -207,11 +207,12 @@ public class DroneEntity extends PathfinderMob {
         for (ItemEntity drop : drops) {
             if (drop.getItem().isEmpty()) continue;
             ItemStack stack = drop.getItem();
-            ItemStack remainder = target.getInventory().add(stack.copy());
-            if (remainder.isEmpty()) {
+            ItemStack offered = stack.copy();
+            target.getInventory().add(offered);
+            if (offered.isEmpty()) {
                 drop.discard();
             } else {
-                stack.setCount(remainder.getCount());
+                stack.setCount(offered.getCount());
             }
         }
         tickFollow(target);
