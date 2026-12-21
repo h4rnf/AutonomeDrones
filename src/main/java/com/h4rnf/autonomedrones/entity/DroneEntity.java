@@ -63,7 +63,7 @@ public class DroneEntity extends PathfinderMob {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide || owner == null || isOrderedToSit()) {
+        if (level().isClientSide || owner == null) {
             return;
         }
 
