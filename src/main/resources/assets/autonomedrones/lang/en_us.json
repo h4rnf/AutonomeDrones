@@ -15,5 +15,6 @@
   "message.autonomedrones.controller_not_ready": "Drone control system initializing",
   "message.autonomedrones.not_owner": "This drone belongs to another player",
   "message.autonomedrones.drone_stopped": "Drone parked",
-  "message.autonomedrones.drone_following": "Drone is following you"
+  "message.autonomedrones.drone_following": "Drone is following you",
+  "message.autonomedrones.drone_limit": "You can have at most 6 of your drones nearby"
 }
