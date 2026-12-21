@@ -16,7 +16,6 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 minecraft {
     mappings channel: 'official', version: '1.20.1'
-
     copyIdeResources = true
 
     runs {
@@ -29,11 +28,8 @@ minecraft {
                 }
             }
         }
-
         client {}
-        server {
-            args '--nogui'
-        }
+        server { args '--nogui' }
         gameTestServer {}
         data {
             workingDirectory project.file('run-data')
@@ -46,7 +42,10 @@ minecraft {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
-repositories {}
+repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
+    mavenCentral()
+}
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
@@ -67,24 +66,20 @@ tasks.named('processResources', ProcessResources).configure {
             mod_description: 'A standalone mod adding autonomous utility drones controlled by a portable terminal.'
     ]
     inputs.properties replaceProperties
-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties
-    }
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 jar {
     manifest {
         attributes([
-                'Specification-Title'     : 'autonomedrones',
-                'Specification-Vendor'    : 'h4rnf',
-                'Specification-Version'   : '1',
-                'Implementation-Title'    : project.name,
-                'Implementation-Version'  : project.jar.archiveVersion,
-                'Implementation-Vendor'   : 'h4rnf'
+                'Specification-Title': 'autonomedrones',
+                'Specification-Vendor': 'h4rnf',
+                'Specification-Version': '1',
+                'Implementation-Title': project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor': 'h4rnf'
         ])
     }
     finalizedBy 'reobfJar'
