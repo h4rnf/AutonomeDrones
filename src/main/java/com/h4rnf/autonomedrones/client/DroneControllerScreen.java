@@ -1,0 +1,50 @@
+package com.h4rnf.autonomedrones.client;
+
+import com.h4rnf.autonomedrones.drone.DroneTask;
+import com.h4rnf.autonomedrones.menu.DroneControllerMenu;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+
+public final class DroneControllerScreen extends AbstractContainerScreen<DroneControllerMenu> {
+    public DroneControllerScreen(DroneControllerMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
+        imageWidth = 250;
+        imageHeight = 190;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        int left = leftPos;
+        int top = topPos;
+        for (int i = 0; i < menu.getDroneCount() && i < 6; i++) {
+            final int index = i;
+            addRenderableWidget(Button.builder(Component.literal("Дрон " + (i + 1)),
+                    button -> menu.clickMenuButton(minecraft.player, index))
+                    .bounds(left + 8 + (i % 3) * 80, top + 28 + (i / 3) * 24, 76, 20).build());
+        }
+
+        String[] labels = {"Следовать", "Стоять", "Разведка", "Охрана", "Добыча", "Перенос", "Строить", "Ремонт"};
+        for (int i = 0; i < labels.length; i++) {
+            final int taskId = i;
+            addRenderableWidget(Button.builder(Component.literal(labels[i]),
+                    button -> menu.clickMenuButton(minecraft.player, 10 + taskId))
+                    .bounds(left + 8 + (i % 4) * 60, top + 100 + (i / 4) * 25, 56, 20).build());
+        }
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xE020242B);
+        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + 22, 0xFF343B49);
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        graphics.drawString(font, "Дроны: " + menu.getDroneCount(), 8, 8, 0xFFFFFF, false);
+        graphics.drawString(font, "Выберите дрон и назначьте задачу", 8, 82, 0xD6DCE8, false);
+    }
+}
