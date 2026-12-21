@@ -4,6 +4,8 @@ import com.h4rnf.autonomedrones.AutonomousDrones;
 import com.h4rnf.autonomedrones.entity.DroneEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -17,6 +19,7 @@ public final class DroneModel extends EntityModel<DroneEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
             new ResourceLocation(AutonomousDrones.MOD_ID, "drone"), "main");
 
+    private final ModelPart root;
     private final ModelPart body;
     private final ModelPart eye;
     private final ModelPart leftRotor;
@@ -24,6 +27,7 @@ public final class DroneModel extends EntityModel<DroneEntity> {
     private final ModelPart tail;
 
     public DroneModel(ModelPart root) {
+        this.root = root;
         body = root.getChild("body");
         eye = body.getChild("eye");
         leftRotor = root.getChild("left_rotor");
@@ -50,6 +54,14 @@ public final class DroneModel extends EntityModel<DroneEntity> {
                 CubeListBuilder.create().texOffs(16, 12).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 4.0F),
                 PartPose.offset(0.0F, 18.0F, 3.0F));
         return LayerDefinition.create(mesh, 32, 32);
+    }
+
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer,
+                               int packedLight, int packedOverlay,
+                               float red, float green, float blue, float alpha) {
+        root.render(poseStack, vertexConsumer, packedLight, packedOverlay,
+                red, green, blue, alpha);
     }
 
     @Override
