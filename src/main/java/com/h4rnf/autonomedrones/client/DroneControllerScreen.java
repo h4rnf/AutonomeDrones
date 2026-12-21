@@ -37,6 +37,13 @@ public final class DroneControllerScreen extends AbstractContainerScreen<DroneCo
                     button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 30 + taskId))
                     .bounds(left + 8 + (i % 4) * 72, top + 150 + (i / 4) * 25, 68, 20).build());
         }
+        String[] upgrades = {"Улучшить I", "Улучшить II", "Улучшить III"};
+        for (int i = 0; i < upgrades.length; i++) {
+            final int tier = i + 1;
+            addRenderableWidget(Button.builder(Component.literal(upgrades[i]),
+                    button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 49 + tier))
+                    .bounds(left + 8 + i * 96, top + 195, 90, 20).build());
+        }
     }
 
     @Override
@@ -51,5 +58,7 @@ public final class DroneControllerScreen extends AbstractContainerScreen<DroneCo
         int energy = menu.getSelectedEnergy();
         if (energy >= 0) graphics.drawString(font, "Энергия: " + energy + " / " + menu.getSelectedMaxEnergy(), 170, 8, 0x9FE8FF, false);
         graphics.drawString(font, "Команда для выбранного дрона или всей группы", 8, 82, 0xD6DCE8, false);
+        graphics.drawString(font, "Уровень: " + menu.getSelectedUpgradeTier() + " / 3", 8, 190, 0xD6DCE8, false);
+        graphics.drawString(font, "I: 8 железа   II: 6 золота   III: 3 алмаза", 8, 178, 0xAAB8CC, false);
     }
 }
