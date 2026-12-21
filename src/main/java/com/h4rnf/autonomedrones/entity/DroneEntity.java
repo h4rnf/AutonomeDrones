@@ -68,6 +68,7 @@ public class DroneEntity extends PathfinderMob {
     public int getEnergy() { return energy; }
     public int getMaxEnergy() { return maxEnergy; }
     public int getUpgradeTier() { return upgradeTier; }
+    public void chargeFromStation(int amount) { energy = Math.min(maxEnergy, energy + Math.max(0, amount)); }
     public UUID getOwnerUUID() { return owner; }
     public boolean isOwnedBy(Player player) { return owner != null && owner.equals(player.getUUID()); }
 
