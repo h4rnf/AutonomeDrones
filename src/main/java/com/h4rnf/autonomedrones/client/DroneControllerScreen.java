@@ -48,6 +48,8 @@ public final class DroneControllerScreen extends AbstractContainerScreen<DroneCo
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, "Дроны: " + menu.getDroneCount(), 8, 8, 0xFFFFFF, false);
+        int energy = menu.getSelectedEnergy();
+        if (energy >= 0) graphics.drawString(font, "Энергия: " + energy + " / " + menu.getSelectedMaxEnergy(), 170, 8, 0x9FE8FF, false);
         graphics.drawString(font, "Команда для выбранного дрона или всей группы", 8, 82, 0xD6DCE8, false);
     }
 }
