@@ -23,7 +23,7 @@ public final class ModBlocks {
                     .strength(3.5F, 6.0F).requiresCorrectToolForDrops(),
                     DroneServiceBlock.Mode.DOCK));
     public static final RegistryObject<Block> RESOURCE_CONTAINER = BLOCKS.register("resource_container",
-            () -> new DroneServiceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_METAL)
+            () -> new DroneServiceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
                     .strength(2.5F, 6.0F),
                     DroneServiceBlock.Mode.STORAGE));
 
