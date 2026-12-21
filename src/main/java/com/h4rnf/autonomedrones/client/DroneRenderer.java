@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class DroneRenderer extends MobRenderer<DroneEntity, DroneModel> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("autonomedrones", "textures/entity/drone.png");
+            new ResourceLocation("minecraft", "textures/block/iron_block.png");
 
     public DroneRenderer(EntityRendererProvider.Context context) {
         super(context, new DroneModel(context.bakeLayer(DroneModel.LAYER)), 0.25F);
