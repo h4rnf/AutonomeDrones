@@ -23,7 +23,7 @@ public final class DroneControllerScreen extends AbstractContainerScreen<DroneCo
         for (int i = 0; i < menu.getDroneCount() && i < 6; i++) {
             final int index = i;
             addRenderableWidget(Button.builder(Component.literal("Дрон " + (i + 1)),
-                    button -> menu.clickMenuButton(minecraft.player, index))
+                    button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, index))
                     .bounds(left + 8 + (i % 3) * 80, top + 28 + (i / 3) * 24, 76, 20).build());
         }
 
@@ -31,7 +31,7 @@ public final class DroneControllerScreen extends AbstractContainerScreen<DroneCo
         for (int i = 0; i < labels.length; i++) {
             final int taskId = i;
             addRenderableWidget(Button.builder(Component.literal(labels[i]),
-                    button -> menu.clickMenuButton(minecraft.player, 10 + taskId))
+                    button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 10 + taskId))
                     .bounds(left + 8 + (i % 4) * 60, top + 100 + (i / 4) * 25, 56, 20).build());
         }
     }
