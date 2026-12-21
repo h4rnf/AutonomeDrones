@@ -1,6 +1,7 @@
 package com.h4rnf.autonomedrones.entity;
 
 import com.h4rnf.autonomedrones.drone.DroneRole;
+import com.h4rnf.autonomedrones.drone.DroneTask;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
@@ -21,6 +22,7 @@ public class DroneEntity extends PathfinderMob {
     private DroneRole role = DroneRole.SCOUT;
     private int followCooldown;
     private boolean parked;
+    private DroneTask task = DroneTask.FOLLOW;
 
     public DroneEntity(EntityType<? extends DroneEntity> type, Level level) {
         super(type, level);
@@ -46,6 +48,13 @@ public class DroneEntity extends PathfinderMob {
 
     public DroneRole getRole() {
         return role;
+    }
+
+    public DroneTask getTask() { return task; }
+
+    public void setTask(DroneTask task) {
+        this.task = task == null ? DroneTask.FOLLOW : task;
+        this.parked = this.task == DroneTask.STAY;
     }
 
     public UUID getOwnerUUID() {
@@ -118,6 +127,7 @@ public class DroneEntity extends PathfinderMob {
         }
         tag.putString("DroneRole", role.name());
         tag.putBoolean("DroneParked", parked);
+        tag.putString("DroneTask", task.name());
     }
 
     @Override
@@ -126,6 +136,7 @@ public class DroneEntity extends PathfinderMob {
         owner = tag.hasUUID("DroneOwner") ? tag.getUUID("DroneOwner") : null;
         role = DroneRole.byName(tag.getString("DroneRole"));
         parked = tag.getBoolean("DroneParked");
+        try { task = DroneTask.valueOf(tag.getString("DroneTask")); } catch (IllegalArgumentException ignored) { task = parked ? DroneTask.STAY : DroneTask.FOLLOW; }
         setNoGravity(role.isFlying());
     }
 }
