@@ -15,5 +15,6 @@
   "message.autonomedrones.controller_not_ready": "Система управления дронами ещё разрабатывается",
   "message.autonomedrones.not_owner": "Этот дрон принадлежит другому игроку",
   "message.autonomedrones.drone_stopped": "Дрон остановлен",
-  "message.autonomedrones.drone_following": "Дрон следует за вами"
+  "message.autonomedrones.drone_following": "Дрон следует за вами",
+  "message.autonomedrones.drone_limit": "Рядом с вами может находиться не более 6 ваших дронов"
 }
