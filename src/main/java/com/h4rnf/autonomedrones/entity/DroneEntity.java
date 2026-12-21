@@ -69,6 +69,24 @@ public class DroneEntity extends PathfinderMob {
     public int getMaxEnergy() { return maxEnergy; }
     public int getUpgradeTier() { return upgradeTier; }
     public void chargeFromStation(int amount) { energy = Math.min(maxEnergy, energy + Math.max(0, amount)); }
+    public boolean applyTerminalUpgrade(int tier) {
+        if (tier != upgradeTier + 1 || tier > 3) return false;
+        upgradeTier = tier;
+        maxEnergy += 500;
+        energy = maxEnergy;
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.28D + tier * 0.035D);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(12.0D + tier * 2.0D);
+        setHealth(getMaxHealth());
+        level().playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.ANVIL_USE,
+                net.minecraft.sounds.SoundSource.PLAYERS, 0.65F, 1.0F + tier * 0.12F);
+        for (int i = 0; i < 12; i++) {
+            double ox = (random.nextDouble() - 0.5D) * 0.8D;
+            double oz = (random.nextDouble() - 0.5D) * 0.8D;
+            level().addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                    getX() + ox, getY() + 0.5D, getZ() + oz, 0.0D, 0.06D, 0.0D);
+        }
+        return true;
+    }
     public UUID getOwnerUUID() { return owner; }
     public boolean isOwnedBy(Player player) { return owner != null && owner.equals(player.getUUID()); }
 
