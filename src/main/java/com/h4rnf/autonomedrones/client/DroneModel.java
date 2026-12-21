@@ -53,20 +53,20 @@ public final class DroneModel extends EntityModel<DroneEntity> {
         PartDefinition chassis = root.addOrReplaceChild("chassis",
                 CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-3.5F, -1.5F, -4.5F, 7.0F, 3.0F, 9.0F)
-                        .texOffs(0, 13).addBox(-2.5F, -2.3F, -3.5F, 5.0F, 1.0F, 7.0F)
-                        .texOffs(28, 0).addBox(-2.5F, -0.5F, -2.5F, 5.0F, 1.0F, 5.0F),
+                        .texOffs(0, 0).addBox(-2.5F, -2.3F, -3.5F, 5.0F, 1.0F, 7.0F)
+                        .texOffs(0, 0).addBox(-2.5F, -0.5F, -2.5F, 5.0F, 1.0F, 5.0F),
                 PartPose.offset(0.0F, 18.0F, 0.0F));
 
         chassis.addOrReplaceChild("camera",
-                CubeListBuilder.create().texOffs(28, 7)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-1.5F, -1.0F, -1.0F, 3.0F, 2.0F, 1.5F),
                 PartPose.offset(0.0F, 0.0F, -4.4F));
         chassis.addOrReplaceChild("sensor",
-                CubeListBuilder.create().texOffs(28, 12)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-1.0F, -3.0F, -1.0F, 2.0F, 1.5F, 2.0F),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
         chassis.addOrReplaceChild("battery",
-                CubeListBuilder.create().texOffs(28, 17)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-2.0F, 1.0F, -2.5F, 4.0F, 1.5F, 5.0F),
                 PartPose.ZERO);
 
@@ -77,43 +77,43 @@ public final class DroneModel extends EntityModel<DroneEntity> {
         float[] rotations = {-0.55F, 0.55F, 0.55F, -0.55F};
         for (int i = 0; i < 4; i++) {
             root.addOrReplaceChild(armNames[i],
-                    CubeListBuilder.create().texOffs(0, 23)
+                    CubeListBuilder.create().texOffs(0, 0)
                             .addBox(-0.8F, -0.5F, -0.8F, 1.6F, 1.0F, 5.0F),
                     PartPose.offsetAndRotation(positions[i][0], positions[i][1], positions[i][2],
                             rotations[i], 0.0F, 0.0F));
             root.addOrReplaceChild(rotorNames[i],
-                    CubeListBuilder.create().texOffs(16, 23)
+                    CubeListBuilder.create().texOffs(0, 0)
                             .addBox(-2.5F, -0.35F, -0.45F, 5.0F, 0.7F, 0.9F)
-                            .texOffs(16, 26).addBox(-0.45F, -0.35F, -2.5F, 0.9F, 0.7F, 5.0F),
+                            .texOffs(0, 0).addBox(-0.45F, -0.35F, -2.5F, 0.9F, 0.7F, 5.0F),
                     PartPose.offset(positions[i][0] * 1.45F, 16.7F, positions[i][2] * 1.45F));
         }
 
         root.addOrReplaceChild("cargo_module",
-                CubeListBuilder.create().texOffs(40, 0)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-2.5F, -1.5F, -2.5F, 5.0F, 3.0F, 5.0F),
                 PartPose.offset(0.0F, 22.0F, 0.0F));
         root.addOrReplaceChild("drill_module",
-                CubeListBuilder.create().texOffs(40, 9)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-1.0F, -1.0F, -5.0F, 2.0F, 2.0F, 4.0F)
-                        .texOffs(48, 9).addBox(-0.5F, -3.0F, -4.5F, 1.0F, 2.0F, 1.0F),
+                        .texOffs(0, 0).addBox(-0.5F, -3.0F, -4.5F, 1.0F, 2.0F, 1.0F),
                 PartPose.offset(0.0F, 18.0F, -3.0F));
         root.addOrReplaceChild("defense_module",
-                CubeListBuilder.create().texOffs(40, 16)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-0.5F, -3.0F, -0.5F, 1.0F, 6.0F, 1.0F)
-                        .texOffs(44, 16).addBox(-2.0F, -2.0F, -0.5F, 4.0F, 4.0F, 1.0F),
+                        .texOffs(0, 0).addBox(-2.0F, -2.0F, -0.5F, 4.0F, 4.0F, 1.0F),
                 PartPose.offset(-5.0F, 18.0F, 0.0F));
         root.addOrReplaceChild("repair_module",
-                CubeListBuilder.create().texOffs(40, 24)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-0.5F, -3.5F, -0.5F, 1.0F, 7.0F, 1.0F)
-                        .texOffs(44, 24).addBox(-2.0F, 2.0F, -1.0F, 4.0F, 1.0F, 2.0F),
+                        .texOffs(0, 0).addBox(-2.0F, 2.0F, -1.0F, 4.0F, 1.0F, 2.0F),
                 PartPose.offset(5.0F, 18.0F, 0.0F));
         root.addOrReplaceChild("builder_module",
-                CubeListBuilder.create().texOffs(52, 16)
+                CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-1.0F, -1.0F, -4.0F, 2.0F, 2.0F, 4.0F)
-                        .texOffs(52, 22).addBox(-2.0F, -2.0F, -5.0F, 4.0F, 1.0F, 2.0F),
+                        .texOffs(0, 0).addBox(-2.0F, -2.0F, -5.0F, 4.0F, 1.0F, 2.0F),
                 PartPose.offset(5.0F, 18.0F, 0.0F));
 
-        return LayerDefinition.create(mesh, 64, 64);
+        return LayerDefinition.create(mesh, 16, 16);
     }
 
     @Override
