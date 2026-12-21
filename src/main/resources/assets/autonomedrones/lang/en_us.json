@@ -17,5 +17,9 @@
   "message.autonomedrones.drone_stopped": "Drone parked",
   "message.autonomedrones.drone_following": "Drone is following you",
   "message.autonomedrones.drone_limit": "You can have at most 6 of your drones nearby",
-  "itemGroup.autonomedrones": "Autonomous Drones"
+  "itemGroup.autonomedrones": "Autonomous Drones",
+  "item.autonomedrones.drone_battery": "Drone Battery",
+  "block.autonomedrones.charging_station": "Charging Station",
+  "block.autonomedrones.drone_dock": "Drone Dock",
+  "block.autonomedrones.resource_container": "Resource Container"
 }
