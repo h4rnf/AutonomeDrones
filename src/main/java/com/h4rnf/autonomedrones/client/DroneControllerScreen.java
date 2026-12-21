@@ -11,8 +11,8 @@ import net.minecraft.world.entity.player.Inventory;
 public final class DroneControllerScreen extends AbstractContainerScreen<DroneControllerMenu> {
     public DroneControllerScreen(DroneControllerMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 250;
-        imageHeight = 190;
+        imageWidth = 300;
+        imageHeight = 220;
     }
 
     @Override
@@ -32,7 +32,10 @@ public final class DroneControllerScreen extends AbstractContainerScreen<DroneCo
             final int taskId = i;
             addRenderableWidget(Button.builder(Component.literal(labels[i]),
                     button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 10 + taskId))
-                    .bounds(left + 8 + (i % 4) * 60, top + 100 + (i / 4) * 25, 56, 20).build());
+                    .bounds(left + 8 + (i % 4) * 72, top + 100 + (i / 4) * 25, 68, 20).build());
+            addRenderableWidget(Button.builder(Component.literal("Всем"),
+                    button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 30 + taskId))
+                    .bounds(left + 8 + (i % 4) * 72, top + 150 + (i / 4) * 25, 68, 20).build());
         }
     }
 
@@ -45,6 +48,6 @@ public final class DroneControllerScreen extends AbstractContainerScreen<DroneCo
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, "Дроны: " + menu.getDroneCount(), 8, 8, 0xFFFFFF, false);
-        graphics.drawString(font, "Выберите дрон и назначьте задачу", 8, 82, 0xD6DCE8, false);
+        graphics.drawString(font, "Команда для выбранного дрона или всей группы", 8, 82, 0xD6DCE8, false);
     }
 }
