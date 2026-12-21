@@ -8,8 +8,6 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -53,11 +51,6 @@ public class DroneEntity extends PathfinderMob {
 
     public boolean isOwnedBy(Player player) {
         return owner != null && owner.equals(player.getUUID());
-    }
-
-    @Override
-    protected PathNavigation createNavigation(Level level) {
-        return role.isFlying() ? new FlyingPathNavigation(this, level) : super.createNavigation(level);
     }
 
     @Override
