@@ -9,6 +9,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -88,9 +90,24 @@ public class DroneEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
-        return super.hurt(source, amount);
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (level().isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!isOwnedBy(player)) {
+            player.displayClientMessage(
+                    Component.translatable("message.autonomedrones.not_owner"), true);
+            return InteractionResult.CONSUME;
+        }
+
+        setOrderedToSit(!isOrderedToSit());
+        player.displayClientMessage(
+                Component.translatable(isOrderedToSit()
+                        ? "message.autonomedrones.drone_stopped"
+                        : "message.autonomedrones.drone_following"), true);
+        return InteractionResult.CONSUME;
     }
+
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
