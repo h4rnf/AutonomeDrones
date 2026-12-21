@@ -16,5 +16,6 @@
   "message.autonomedrones.not_owner": "This drone belongs to another player",
   "message.autonomedrones.drone_stopped": "Drone parked",
   "message.autonomedrones.drone_following": "Drone is following you",
-  "message.autonomedrones.drone_limit": "You can have at most 6 of your drones nearby"
+  "message.autonomedrones.drone_limit": "You can have at most 6 of your drones nearby",
+  "itemGroup.autonomedrones": "Autonomous Drones"
 }
